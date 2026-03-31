@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f172a" />
+    <title>営業車 所在管理（POC）</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script defer src="js/config.js"></script>
+    <script defer src="js/app.js"></script>
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <div class="app-header__titles">
+          <div class="app-title">営業車 所在管理</div>
+          <div class="app-subtitle">POC</div>
+        </div>
+        <button id="btnRefresh" class="btn btn-secondary" type="button">更新</button>
+      </header>
+
+      <main class="app-main">
+        <section id="panel-status" class="panel is-active" aria-label="一覧">
+          <div class="panel-head">
+            <div id="statusMeta" class="meta"></div>
+          </div>
+          <div id="statusList" class="card-list" role="list"></div>
+          <div id="statusEmpty" class="empty is-hidden">表示できる車両がありません</div>
+        </section>
+
+        <section id="panel-checkout" class="panel" aria-label="貸出入力">
+          <form id="checkoutForm" class="form">
+            <div class="field">
+              <label for="coUserName">利用者名</label>
+              <input id="coUserName" name="userName" type="text" autocomplete="name" required />
+            </div>
+
+            <div class="field">
+              <label for="coCarId">車両</label>
+              <select id="coCarId" name="carId" required></select>
+              <div id="coCarHint" class="hint"></div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="coStartAt">利用開始日時</label>
+                <input id="coStartAt" name="startAt" type="datetime-local" required />
+              </div>
+              <div class="field">
+                <label for="coPlannedReturnAt">返却予定日時</label>
+                <input id="coPlannedReturnAt" name="plannedReturnAt" type="datetime-local" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="coFromPreset">出発場所</label>
+              <select id="coFromPreset" name="fromPreset" required></select>
+              <input
+                id="coFromOther"
+                name="fromOther"
+                type="text"
+                class="is-hidden"
+                placeholder="その他の出発場所"
+              />
+            </div>
+
+            <div class="field">
+              <label for="coDestPreset">行先</label>
+              <select id="coDestPreset" name="destPreset"></select>
+              <input
+                id="coDestOther"
+                name="destOther"
+                type="text"
+                class="is-hidden"
+                placeholder="その他の行先"
+              />
+            </div>
+
+            <div class="field">
+              <label for="coNote">備考</label>
+              <textarea id="coNote" name="note" rows="3" placeholder="任意"></textarea>
+            </div>
+
+            <button id="btnCheckout" class="btn btn-primary" type="submit">貸出登録</button>
+          </form>
+        </section>
+
+        <section id="panel-return" class="panel" aria-label="返却入力">
+          <div class="info">
+            返却は「使用中」の記録にひも付けて更新します。まず対象の車両（利用記録）を選択してください。
+          </div>
+
+          <div class="field-row align-end">
+            <div class="field">
+              <label for="reRecordId">使用中の車両</label>
+              <select id="reRecordId" name="recordId"></select>
+              <div id="reRecordHint" class="hint"></div>
+            </div>
+            <button id="btnReloadActive" class="btn btn-secondary btn-sm" type="button">再取得</button>
+          </div>
+
+          <form id="returnForm" class="form">
+            <div class="field-row">
+              <div class="field">
+                <label for="reReturnAt">返却日時</label>
+                <input id="reReturnAt" name="returnAt" type="datetime-local" required />
+              </div>
+              <div class="field">
+                <label for="reReturnPreset">返却場所</label>
+                <select id="reReturnPreset" name="returnPreset" required></select>
+                <input
+                  id="reReturnOther"
+                  name="returnOther"
+                  type="text"
+                  class="is-hidden"
+                  placeholder="その他の返却場所"
+                />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="reNote">備考</label>
+              <textarea id="reNote" name="note" rows="3" placeholder="任意"></textarea>
+            </div>
+
+            <button id="btnReturn" class="btn btn-primary" type="submit">返却登録</button>
+          </form>
+        </section>
+      </main>
+
+      <nav class="tabbar" aria-label="画面切替">
+        <button class="tabbar-item is-active" type="button" data-target="panel-status">一覧</button>
+        <button class="tabbar-item" type="button" data-target="panel-checkout">貸出</button>
+        <button class="tabbar-item" type="button" data-target="panel-return">返却</button>
+      </nav>
+    </div>
+
+    <div id="toast" class="toast is-hidden" aria-live="polite"></div>
+    <div id="loading" class="loading is-hidden" aria-hidden="true">
+      <div class="spinner" aria-hidden="true"></div>
+      <div class="loading-text">読み込み中…</div>
+    </div>
+  </body>
+</html>
+
